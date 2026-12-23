@@ -479,6 +479,18 @@ npm run dev
 
 `backend/src/main/resources/db/mysql/` 提供了 MySQL 8 版本的 `schema.sql` 与 `data.sql`，执行 `application-mysql.yml` 中的配置即可切换（默认不走该配置，保证开箱即用）。
 
+### 9.5 推送到 GitHub / GitLab
+
+项目已在本地完成 Git 初始化并提交历史，推送到远程仓库即可对教师开放：
+
+```bash
+# 在 GitHub / GitLab 上新建空仓库后执行
+git remote add origin <仓库地址>
+git push -u origin main
+```
+
+推送后将仓库设为 Public（或在 GitLab 中把教师加入成员），确保教师可以访问。
+
 ---
 
 ## 十、演示账号
@@ -543,7 +555,7 @@ equipment-maintenance-system/
 ├── docs/
 │   ├── api.md                    完整接口说明
 │   ├── prompts.md                AI 使用说明与核心提示词
-│   └── 开放性考试任务书-王泽一.docx
+│   └── 开放性考试任务书-王泽一-24219111412-24计科四.docx
 ├── backend/
 │   ├── pom.xml
 │   └── src/main/
