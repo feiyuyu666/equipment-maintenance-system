@@ -2,6 +2,7 @@
 
 > 《工业互联网应用系统后端技术》开放性考试（课程设计）项目
 > 姓名：王泽一　学号：24219111412　班级：24 计科四
+> 代码仓库：<https://github.com/feiyuyu666/equipment-maintenance-system>
 
 ---
 
@@ -491,15 +492,20 @@ npm run dev
 
 ### 9.5 推送到 GitHub / GitLab
 
-项目已在本地完成 Git 初始化并提交历史，推送到远程仓库即可对教师开放：
+项目已托管在 GitHub（公开仓库，教师可直接访问）：
+
+<https://github.com/feiyuyu666/equipment-maintenance-system>
+
+克隆或推送命令：
 
 ```bash
-# 在 GitHub / GitLab 上新建空仓库后执行
-git remote add origin <仓库地址>
+git clone https://github.com/feiyuyu666/equipment-maintenance-system.git
+# 若要推送自己的修改
+git remote add origin git@github.com:feiyuyu666/equipment-maintenance-system.git
 git push -u origin main
 ```
 
-推送后将仓库设为 Public（或在 GitLab 中把教师加入成员），确保教师可以访问。
+如需迁移到 GitLab，在 GitLab 上新建空仓库后执行 `git remote set-url origin <新仓库地址>` 再推送，并把教师加入成员即可。
 
 ---
 
