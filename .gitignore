@@ -1,0 +1,22 @@
+# ---- Java / Maven ----
+backend/target/
+backend/data/
+*.class
+*.log
+
+# ---- Node / 前端 ----
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-error.log*
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db

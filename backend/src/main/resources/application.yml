@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ems-backend
+  # 默认使用 H2 文件模式数据库：无需安装数据库即可运行，数据保存在 backend/data 目录
+  datasource:
+    url: jdbc:h2:file:./data/ems;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  # 启动时自动执行建表脚本与种子数据脚本，方便“一键建库”
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    # 数据库下划线字段自动映射为 Java 驼峰属性
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# JWT 相关配置（secret 长度必须 >= 32 字节，签名算法 HS256）
+jwt:
+  secret: wzut-ems-industrial-equipment-maintenance-jwt-secret-key-2026
+  # 令牌有效期：2 小时（单位毫秒）
+  expiration: 7200000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.wzut.ems: info
