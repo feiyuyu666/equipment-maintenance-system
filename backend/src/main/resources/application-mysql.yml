@@ -1,0 +1,20 @@
+# =============================================================
+# 可选配置：使用 MySQL 8 数据库
+# 启动方式：java -jar ems-backend-1.0.0.jar --spring.profiles.active=mysql
+# 使用前请先创建数据库：CREATE DATABASE ems DEFAULT CHARACTER SET utf8mb4;
+# =============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ems?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/mysql/schema.sql
+      data-locations: classpath:db/mysql/data.sql
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: false
