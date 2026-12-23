@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 用户分页查询 SQL：支持关键字、状态、角色编码筛选 -->
+<mapper namespace="com.wzut.ems.mapper.SysUserMapper">
+
+    <select id="selectUserPage" resultType="com.wzut.ems.vo.UserVO">
+        SELECT u.id,
+               u.username,
+               u.nickname,
+               u.email,
+               u.status,
+               u.created_at
+        FROM sys_user u
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (u.username LIKE CONCAT('%', #{keyword}, '%')
+                     OR u.nickname LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null">
+                AND u.status = #{status}
+            </if>
+            <if test="roleCode != null and roleCode != ''">
+                AND EXISTS (
+                    SELECT 1 FROM sys_user_role ur
+                    INNER JOIN sys_role r ON r.id = ur.role_id
+                    WHERE ur.user_id = u.id AND r.code = #{roleCode}
+                )
+            </if>
+        </where>
+        ORDER BY u.id DESC
+    </select>
+</mapper>

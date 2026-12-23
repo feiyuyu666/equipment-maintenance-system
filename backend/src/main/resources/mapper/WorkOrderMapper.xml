@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 工单查询 SQL：关联设备、报修人、维修工程师，返回 WorkOrderVO -->
+<mapper namespace="com.wzut.ems.mapper.WorkOrderMapper">
+
+    <!-- 工单列表公共查询字段 -->
+    <sql id="workOrderColumns">
+        o.id,
+        o.order_no,
+        o.device_id,
+        d.device_code,
+        d.device_name,
+        o.title,
+        o.description,
+        o.priority,
+        o.status,
+        o.created_by,
+        cu.nickname AS created_by_name,
+        o.assigned_to,
+        au.nickname AS assigned_to_name,
+        o.result,
+        o.created_at,
+        o.updated_at
+    </sql>
+
+    <select id="selectWorkOrderPage" resultType="com.wzut.ems.vo.WorkOrderVO">
+        SELECT
+        <include refid="workOrderColumns"/>
+        FROM work_order o
+        LEFT JOIN device d ON d.id = o.device_id
+        LEFT JOIN sys_user cu ON cu.id = o.created_by
+        LEFT JOIN sys_user au ON au.id = o.assigned_to
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (o.order_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR o.title LIKE CONCAT('%', #{keyword}, '%')
+                     OR d.device_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">
+                AND o.status = #{status}
+            </if>
+            <if test="priority != null and priority != ''">
+                AND o.priority = #{priority}
+            </if>
+            <if test="deviceId != null">
+                AND o.device_id = #{deviceId}
+            </if>
+            <if test="createdBy != null">
+                AND o.created_by = #{createdBy}
+            </if>
+            <if test="assignedTo != null">
+                AND o.assigned_to = #{assignedTo}
+            </if>
+        </where>
+        ORDER BY o.id DESC
+    </select>
+
+    <!-- 工单详情（含关联名称） -->
+    <select id="selectWorkOrderById" resultType="com.wzut.ems.vo.WorkOrderVO">
+        SELECT
+        <include refid="workOrderColumns"/>
+        FROM work_order o
+        LEFT JOIN device d ON d.id = o.device_id
+        LEFT JOIN sys_user cu ON cu.id = o.created_by
+        LEFT JOIN sys_user au ON au.id = o.assigned_to
+        WHERE o.id = #{id}
+    </select>
+</mapper>
